@@ -60,11 +60,18 @@ is named as different. Nothing has to be trusted on either side — no
 attestation, no signature infrastructure, just the hashes and the files
 themselves.
 
-The command-line tool does the same without writing Rust:
+To use the command-line tool, build it from the repository root with the
+`cli` feature. Give each input as `PATH:COL,COL`. The names after the colon
+are the columns to keep for that file.
+
+This example uses a synthetic `meters.csv` with columns `id`, `watts` and
+`zone`. The bundle omits `zone`. Make sure this is the only CSV file in the
+current directory. The tool refuses to copy if another table is not listed.
 
 ```sh
-export-bundle bundle --out bundle-dir --keep id,watts meters.csv
-export-bundle verify bundle-dir
+cargo build --features cli
+./target/debug/export-bundle bundle --out bundle-dir meters.csv:id,watts
+./target/debug/export-bundle verify bundle-dir
 ```
 
 ## What it deliberately does not do
